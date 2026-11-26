@@ -212,6 +212,15 @@
 <message name="IDS_HELIUM_ONBOARDING_DATA_IMPORT_STAY_SIGNED_IN_DESC" desc="Description of the toggle that imports cookies for sites in the other browser's history. Some browsers ask the user for permission before sharing them.">
   Bring over cookies for the sites in your browsing history. Your other browser may ask for permission first.
 </message>
+<message name="IDS_HELIUM_ONBOARDING_DATA_IMPORT_OPEN_TABS" desc="Label for the open windows and tabs of another browser as an importable data type.">
+  Open tabs
+</message>
+<message name="IDS_HELIUM_ONBOARDING_DATA_IMPORT_KEEP_TABS_TITLE" desc="Title of the toggle that also imports the open windows and tabs of other browsers.">
+  Bring over your open tabs
+</message>
+<message name="IDS_HELIUM_ONBOARDING_DATA_IMPORT_KEEP_TABS_DESC" desc="Description of the toggle that imports the open windows and tabs of other browsers. They open in new windows when the user finishes the onboarding.">
+  Pick up where you left off. Your windows and tabs open in Helium once you finish setting it up.
+</message>
 
 <message name="IDS_HELIUM_ONBOARDING_PASSWORD_TITLE" desc="Title of the onboarding screen for choosing a password manager.">
   Password manager

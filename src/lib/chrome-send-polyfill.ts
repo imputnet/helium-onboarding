@@ -98,8 +98,8 @@ let profileName = 'Work';
 
 let importerListLoaded = false;
 
-const ff_has = new Set(["autofillFormData", "cookies", "favorites", "history"]);
-const chrome_has = new Set(["cookies", "extensions", "history", "passwords"]);
+const ff_has = new Set(["autofillFormData", "cookies", "favorites", "history", "openTabs"]);
+const chrome_has = new Set(["cookies", "extensions", "history", "openTabs", "passwords"]);
 const chrome_has_favs = new Set([...chrome_has, "favorites"]);
 const safari_has = new Set(["favorites"]);
 
@@ -145,6 +145,7 @@ const importerList: cr.BrowserProfile[] = importerListSimple.map((data, index) =
         autofillFormData: features.has('autofillFormData'),
         extensions: features.has('extensions'),
         cookies: features.has('cookies'),
+        openTabs: features.has('openTabs'),
     };
 });
 

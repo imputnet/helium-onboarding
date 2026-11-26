@@ -4,12 +4,44 @@
         HeliumLogo,
         IconArrowLeft,
         IconCheck,
+        Spinner,
     } from "@imput/helium-prism";
     import { s } from "../lib/strings";
-    import { setPref, openNewTab } from "../lib/browser";
-    import { currentPage, previousPage } from "../lib/onboarding-flow";
+    import {
+        setPref,
+        openNewTab,
+        importProfile,
+        importableProfiles,
+    } from "../lib/browser";
+    import {
+        currentPage,
+        previousPage,
+        importOpenTabs,
+        previouslyImportedProfiles,
+    } from "../lib/onboarding-flow";
+
+    let working = $state(false);
+
+    // The other browsers' windows open in front of this one, which then moves
+    // on to the new tab page behind them.
+    const importOpenTabsNow = () => {
+        if (!$importOpenTabs) {
+            return Promise.resolve();
+        }
+
+        return Promise.allSettled(
+            $importableProfiles
+                .filter(profile => profile.openTabs
+                    && $previouslyImportedProfiles.has(profile.id))
+                .map(profile => importProfile(profile.index, {
+                    openTabs: true,
+                }))
+        );
+    }
 
     const done = async () => {
+        working = true;
+        await importOpenTabsNow();
         await setPref('completed_onboarding', true);
         openNewTab();
     }
@@ -34,12 +66,16 @@
                 </div>
             </div>
             <div class="action-buttons">
-                <Button onclick={previousPage}>
+                <Button disabled={working} onclick={previousPage}>
                     <IconArrowLeft />
                     {s.button.back}
                 </Button>
-                <Button primary onclick={done}>
-                    <IconCheck />
+                <Button disabled={working} primary onclick={done}>
+                    {#if working}
+                        <Spinner size={18} />
+                    {:else}
+                        <IconCheck />
+                    {/if}
                     {s.button.letsGo}
                 </Button>
             </div>

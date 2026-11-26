@@ -77,3 +77,6 @@ export const selectedProfiles = writable(new SvelteSet<number>());
 export const previouslyImportedProfiles = writable(new SvelteSet<number>());
 // Whether to also bring over sign-ins (cookies) from the selected profiles.
 export const importSignIns = writable(false);
+// Whether to open the windows and tabs of the imported profiles. They only
+// open once the user finishes, so they don't cover the onboarding.
+export const importOpenTabs = writable(false);

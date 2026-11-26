@@ -22,6 +22,7 @@ export interface BrowserProfile {
   autofillFormData: boolean;
   extensions: boolean;
   cookies: boolean;
+  openTabs: boolean;
 }
 
 /**

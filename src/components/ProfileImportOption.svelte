@@ -6,6 +6,7 @@
         selectedProfiles,
         previouslyImportedProfiles,
         importSignIns,
+        importOpenTabs,
     } from "../lib/onboarding-flow";
 
     type Props = {
@@ -32,6 +33,7 @@
         if (profile.history) options.push(s.dataImport.history);
         if (profile.extensions) options.push(s.dataImport.extensions);
         if ($importSignIns && profile.cookies) options.push(s.dataImport.signIns);
+        if ($importOpenTabs && profile.openTabs) options.push(s.dataImport.openTabs);
 
         return options.join(", ");
     };

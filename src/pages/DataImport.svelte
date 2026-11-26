@@ -4,7 +4,11 @@
     import { fade } from "svelte/transition";
     import { Toggle } from "@imput/helium-prism";
     import { getBoolean, s } from "../lib/strings";
-    import { currentPage, importSignIns } from "../lib/onboarding-flow";
+    import {
+        currentPage,
+        importSignIns,
+        importOpenTabs,
+    } from "../lib/onboarding-flow";
     import type { BrowserProfile } from "../lib/cr";
     import { importableProfiles, importDiscovery } from "../lib/browser";
 
@@ -47,6 +51,10 @@
     // Firefox-based ones, can share their sign-ins.
     const signInsAvailable = $derived(
         $importableProfiles.some(profile => profile.cookies)
+    );
+
+    const openTabsAvailable = $derived(
+        $importableProfiles.some(profile => profile.openTabs)
     );
 
     const sorted = $derived.by(() => {
@@ -103,6 +111,14 @@
                             desc={s.dataImport.staySignedInDesc}
                             checked={$importSignIns}
                             onchange={(enabled) => importSignIns.set(enabled)}
+                        />
+                    {/if}
+                    {#if openTabsAvailable}
+                        <Toggle
+                            name={s.dataImport.keepTabsTitle}
+                            desc={s.dataImport.keepTabsDesc}
+                            checked={$importOpenTabs}
+                            onchange={(enabled) => importOpenTabs.set(enabled)}
                         />
                     {/if}
                     {#if showMacNotice}
