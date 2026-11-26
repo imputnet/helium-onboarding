@@ -21,6 +21,7 @@ export interface BrowserProfile {
   search: boolean;
   autofillFormData: boolean;
   extensions: boolean;
+  cookies: boolean;
 }
 
 /**

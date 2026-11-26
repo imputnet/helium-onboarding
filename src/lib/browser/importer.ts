@@ -15,6 +15,7 @@ export const importDiscovery = writable<{
 
 enum _HeliumImportType {
     EXTENSIONS = 'import_dialog_extensions',
+    COOKIES = 'import_dialog_cookies',
 };
 
 export const HeliumImportType = {
@@ -68,7 +69,8 @@ const convertTasks = (tasks: WhatToImport): HeliumImportTypes => {
         import_dialog_history: !!tasks.history,
         import_dialog_saved_passwords: !!tasks.savedPasswords,
         import_dialog_search_engine: !!tasks.searchEngine,
-        import_dialog_extensions: !!tasks.extensions
+        import_dialog_extensions: !!tasks.extensions,
+        import_dialog_cookies: !!tasks.cookies,
     };
 }
 
@@ -112,7 +114,8 @@ export type WhatToImport = Partial<{
     history: boolean,
     savedPasswords: boolean,
     searchEngine: boolean,
-    extensions: boolean
+    extensions: boolean,
+    cookies: boolean,
 }>;
 
 export const importProfile = (index: number, tasks: WhatToImport) => {

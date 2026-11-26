@@ -75,3 +75,5 @@ export const markIntroSeen = () => {
 export const userChoseHeliumAsDefault = writable(true);
 export const selectedProfiles = writable(new SvelteSet<number>());
 export const previouslyImportedProfiles = writable(new SvelteSet<number>());
+// Whether to also bring over sign-ins (cookies) from the selected profiles.
+export const importSignIns = writable(false);

@@ -22,6 +22,7 @@
         userChoseHeliumAsDefault,
         selectedProfiles,
         previouslyImportedProfiles,
+        importSignIns,
     } from "../lib/onboarding-flow";
 
     const visible = $derived(
@@ -61,7 +62,8 @@
                     .map(profile => importProfile(profile.index, {
                         bookmarks: true,
                         history: true,
-                        extensions: true
+                        extensions: true,
+                        cookies: $importSignIns && profile.cookies,
                     }))
             );
 

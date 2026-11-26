@@ -203,6 +203,15 @@
 <message name="IDS_HELIUM_ONBOARDING_DATA_IMPORT_EXTENSIONS" desc="Label for extensions as an importable data type.">
   Extensions
 </message>
+<message name="IDS_HELIUM_ONBOARDING_DATA_IMPORT_SIGN_INS" desc="Label for sign-ins (cookies of sites the user has visited) as an importable data type.">
+  Sign-ins
+</message>
+<message name="IDS_HELIUM_ONBOARDING_DATA_IMPORT_STAY_SIGNED_IN_TITLE" desc="Title of the toggle that also imports cookies, so the user stays signed in to websites after switching browsers.">
+  Stay signed in to websites
+</message>
+<message name="IDS_HELIUM_ONBOARDING_DATA_IMPORT_STAY_SIGNED_IN_DESC" desc="Description of the toggle that imports cookies for sites in the other browser's history. Some browsers ask the user for permission before sharing them.">
+  Bring over cookies for the sites in your browsing history. Your other browser may ask for permission first.
+</message>
 
 <message name="IDS_HELIUM_ONBOARDING_PASSWORD_TITLE" desc="Title of the onboarding screen for choosing a password manager.">
   Password manager

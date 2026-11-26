@@ -2,8 +2,9 @@
     import { tick } from "svelte";
     import { get } from "svelte/store";
     import { fade } from "svelte/transition";
+    import { Toggle } from "@imput/helium-prism";
     import { getBoolean, s } from "../lib/strings";
-    import { currentPage } from "../lib/onboarding-flow";
+    import { currentPage, importSignIns } from "../lib/onboarding-flow";
     import type { BrowserProfile } from "../lib/cr";
     import { importableProfiles, importDiscovery } from "../lib/browser";
 
@@ -41,6 +42,12 @@
             easing: style.transitionTimingFunction,
         }));
     });
+
+    // Only Chromium-based browsers whose cookie key Helium can read, and
+    // Firefox-based ones, can share their sign-ins.
+    const signInsAvailable = $derived(
+        $importableProfiles.some(profile => profile.cookies)
+    );
 
     const sorted = $derived.by(() => {
         const grouped = $importableProfiles.reduce(
@@ -90,6 +97,14 @@
                     {#each sorted as [browser, profiles] (browser)}
                         <BrowserProfileGroup {browser} {profiles} />
                     {/each}
+                    {#if signInsAvailable}
+                        <Toggle
+                            name={s.dataImport.staySignedInTitle}
+                            desc={s.dataImport.staySignedInDesc}
+                            checked={$importSignIns}
+                            onchange={(enabled) => importSignIns.set(enabled)}
+                        />
+                    {/if}
                     {#if showMacNotice}
                         <MacImportNotice />
                     {/if}
