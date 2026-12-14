@@ -29,6 +29,7 @@ const prefs: Record<string, unknown> = {
     'services.spellcheck_files': true,
     'services.browser_updates': true,
     'services.ublock_assets': true,
+    'services.connectivity_check': true,
 };
 
 const searchEngineTemplate: SearchEngine = {

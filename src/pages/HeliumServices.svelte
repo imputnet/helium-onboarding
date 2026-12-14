@@ -45,6 +45,12 @@
             prefName: "services.spellcheck_files",
             available: !platform.is.android && !platform.is.macos,
         },
+        {
+            title: s.services.connectivityCheckTitle,
+            desc: s.services.connectivityCheckDesc,
+            prefName: "services.connectivity_check",
+            available: !platform.is.android,
+        },
     ] as const).filter(service => service.available);
 </script>
 
