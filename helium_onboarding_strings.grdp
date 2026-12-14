@@ -101,6 +101,12 @@
 <message name="IDS_HELIUM_ONBOARDING_SERVICES_CONNECTIVITY_CHECK_DESC" desc="Description of the toggle for detecting network sign-in pages, such as captive portals on public Wi-Fi.">
   When a secure website fails to load, Helium checks whether the network wants you to sign in first, like on hotel or airport Wi-Fi. The check is an empty request that doesn't include any of your data.
 </message>
+<message name="IDS_HELIUM_ONBOARDING_SERVICES_WEB_PUSH_TITLE" desc="Title of the toggle for receiving web push notifications.">
+  Allow receiving push notifications
+</message>
+<message name="IDS_HELIUM_ONBOARDING_SERVICES_WEB_PUSH_DESC" desc="Description of the toggle for receiving web push notifications.">
+  Websites you allow to send notifications can deliver them through the Helium push server, even when they aren't open. Helium only connects to it while at least one website is subscribed. When disabled, websites can't subscribe to push notifications.
+</message>
 <message name="IDS_HELIUM_ONBOARDING_SERVICES_INSTANCE_TITLE" desc="Title of the option describing custom Helium services instances.">
   Use your own instance of Helium services
 </message>

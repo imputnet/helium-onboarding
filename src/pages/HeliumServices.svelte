@@ -51,6 +51,12 @@
             prefName: "services.connectivity_check",
             available: !platform.is.android,
         },
+        {
+            title: s.services.webPushTitle,
+            desc: s.services.webPushDesc,
+            prefName: "services.web_push",
+            available: !platform.is.android,
+        },
     ] as const).filter(service => service.available);
 </script>
 
