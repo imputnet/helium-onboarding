@@ -12,6 +12,7 @@ export type Preferences = {
     'services.browser_updates': boolean,
     'services.ublock_assets': boolean,
     'services.connectivity_check': boolean,
+    'services.web_push': boolean,
 };
 
 export type PrefKey = keyof Preferences;

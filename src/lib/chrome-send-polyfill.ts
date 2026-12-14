@@ -30,6 +30,7 @@ const prefs: Record<string, unknown> = {
     'services.browser_updates': true,
     'services.ublock_assets': true,
     'services.connectivity_check': true,
+    'services.web_push': true,
 };
 
 const searchEngineTemplate: SearchEngine = {
